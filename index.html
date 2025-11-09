@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hypothesis Testing Tool</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo-section">
+        <span class="icon">🧮</span>
+        <span class="logo-text">Hypothesis Testing Tool</span>
+    </div>
+    <nav class="nav-links">
+        <button class="btn btn-primary"><span class="icon">🧮</span> Hypothesis Tester</button>
+        <button class="btn btn-secondary"><span class="icon">👥</span> Developers</button>
+    </nav>
+</header>
+
+<main class="container">
+    <h1 class="main-title">Statistical Hypothesis Testing</h1>
+    <p class="subtitle">Perform Z-test hypothesis testing with visual analysis</p>
+
+    <section class="grid-layout">
+        <div class="card">
+            <h2><span>1.</span> Stating Hypotheses</h2>
+            <p class="description">Define your null (<sub>H<sub>0</sub></sub>) and alternative (<sub>H<sub>1</sub></sub>) hypotheses</p>
+            <form>
+                <label><strong>Null Hypothesis (H<sub>0</sub>)</strong></label>
+                <input type="text" placeholder="e.g., μ = 100" />
+                <label><strong>Alternative Hypothesis (H<sub>1</sub>)</strong></label>
+                <input type="text" placeholder="e.g., μ ≠ 100" />
+            </form>
+        </div>
+
+        <div class="card">
+            <h2><span>2.</span> Significance Level (α) & Test Type</h2>
+            <p class="description">Select the level of significance and type of test</p>
+            <form>
+                <label>Alpha (α)</label>
+                <select>
+                    <option>0.05 (95% confidence)</option>
+                    <option>0.01 (99% confidence)</option>
+                    <option>0.10 (90% confidence)</option>
+                </select>
+
+                <label>Test Type</label>
+                <select>
+                    <option>Two-Tailed Test</option>
+                    <option>One-Tailed Test (Left)</option>
+                    <option>One-Tailed Test (Right)</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2><span>3.</span> Z-Statistic Computation</h2>
+            <p class="description">Enter your calculated Z-statistic value</p>
+            <form class="z-stat-form">
+                <label>Z-Statistic Value</label>
+                <input type="number" step="0.01" placeholder="e.g., 2.45" />
+                <div class="btn-group">
+                    <button class="btn btn-compute" type="submit">🧮 Compute Test</button>
+                    <button class="btn btn-reset" type="reset">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-content">
+            <h2><span></span> Z-Table Critical Values</h2>
+            <p class="description">Critical values based on α = 0.05</p>
+            
+            <div class="critical-values">
+                <div class="critical-value-box">
+                    <label>Lower Critical Value</label>
+                    <p class="critical-number critical-negative">-1.960</p>
+                </div>
+                <div class="critical-value-box">
+                    <label>Upper Critical Value</label>
+                    <p class="critical-number critical-positive">1.960</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card graph-card">
+            <h2><span>5.</span> Graph of Normal Curve</h2>
+            <p class="description">Normal distribution showing acceptance and rejection regions</p>
+            <div class="graph-placeholder"></div>
+        </div>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
