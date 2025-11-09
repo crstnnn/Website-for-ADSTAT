@@ -1,97 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hypothesis Testing Tool</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="navbar">
-    <div class="logo-section">
-        <span class="icon">🧮</span>
-        <span class="logo-text">Hypothesis Testing Tool</span>
-    </div>
-    <nav class="nav-links">
-        <button class="btn btn-primary"><span class="icon">🧮</span> Hypothesis Tester</button>
-        <button class="btn btn-secondary"><span class="icon">👥</span> Developers</button>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+                <h1>Hypothesis Testing Tool</h1>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="tester">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Hypothesis Tester</span>
+                </button>
+                <button class="nav-btn" data-page="developers">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span>Developers</span>
+                </button>
+            </div>
+        </div>
     </nav>
-</header>
 
-<main class="container">
-    <h1 class="main-title">Statistical Hypothesis Testing</h1>
-    <p class="subtitle">Perform Z-test hypothesis testing with visual analysis</p>
+    <!-- Main Content -->
+    <main>
+        <!-- Hypothesis Tester Page -->
+        <div id="tester-page" class="page active">
+            <div class="page-header">
+                <h2>Statistical Hypothesis Testing</h2>
+                <p>Perform Z-test hypothesis testing with visual analysis</p>
+            </div>
 
-    <section class="grid-layout">
-        <div class="card">
-            <h2><span>1.</span> Stating Hypotheses</h2>
-            <p class="description">Define your null (<sub>H<sub>0</sub></sub>) and alternative (<sub>H<sub>1</sub></sub>) hypotheses</p>
-            <form>
-                <label><strong>Null Hypothesis (H<sub>0</sub>)</strong></label>
-                <input type="text" placeholder="e.g., μ = 100" />
-                <label><strong>Alternative Hypothesis (H<sub>1</sub>)</strong></label>
-                <input type="text" placeholder="e.g., μ ≠ 100" />
-            </form>
-        </div>
+            <div class="grid grid-2">
+                <!-- Left Column -->
+                <div class="grid">
+                    <!-- Hypotheses Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">1. Stating Hypotheses</div>
+                            <div class="card-description">Define your null (H₀) and alternative (H₁) hypotheses</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="null-hypothesis">Null Hypothesis (H₀)</label>
+                                <input type="text" id="null-hypothesis" placeholder="e.g., μ = 100">
+                            </div>
+                            <div class="form-group">
+                                <label for="alt-hypothesis">Alternative Hypothesis (H₁)</label>
+                                <input type="text" id="alt-hypothesis" placeholder="e.g., μ ≠ 100">
+                            </div>
+                        </div>
+                    </div>
 
-        <div class="card">
-            <h2><span>2.</span> Significance Level (α) & Test Type</h2>
-            <p class="description">Select the level of significance and type of test</p>
-            <form>
-                <label>Alpha (α)</label>
-                <select>
-                    <option>0.05 (95% confidence)</option>
-                    <option>0.01 (99% confidence)</option>
-                    <option>0.10 (90% confidence)</option>
-                </select>
+                    <!-- Alpha & Test Type Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">2. Significance Level (α) & Test Type</div>
+                            <div class="card-description">Select the level of significance and type of test</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="alpha">Alpha (α)</label>
+                                <select id="alpha">
+                                    <option value="0.01">0.01 (99% confidence)</option>
+                                    <option value="0.05" selected>0.05 (95% confidence)</option>
+                                    <option value="0.10">0.10 (90% confidence)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="test-type">Test Type</label>
+                                <select id="test-type">
+                                    <option value="two-tailed" selected>Two-Tailed Test</option>
+                                    <option value="left-tailed">Left-Tailed Test</option>
+                                    <option value="right-tailed">Right-Tailed Test</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
 
-                <label>Test Type</label>
-                <select>
-                    <option>Two-Tailed Test</option>
-                    <option>One-Tailed Test (Left)</option>
-                    <option>One-Tailed Test (Right)</option>
-                </select>
-            </form>
-        </div>
-
-        <div class="card">
-            <h2><span>3.</span> Z-Statistic Computation</h2>
-            <p class="description">Enter your calculated Z-statistic value</p>
-            <form class="z-stat-form">
-                <label>Z-Statistic Value</label>
-                <input type="number" step="0.01" placeholder="e.g., 2.45" />
-                <div class="btn-group">
-                    <button class="btn btn-compute" type="submit">🧮 Compute Test</button>
-                    <button class="btn btn-reset" type="reset">Reset</button>
+                    <!-- Z-Statistic Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">3. Z-Statistic Computation</div>
+                            <div class="card-description">Enter your calculated Z-statistic value</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="z-statistic">Z-Statistic Value</label>
+                                <input type="number" id="z-statistic" step="0.01" placeholder="e.g., 2.45">
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-primary" id="compute-btn">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:16px;height:16px">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    Compute Test
+                                </button>
+                                <button class="btn btn-outline" id="reset-btn">Reset</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </form>
-        </div>
 
-        <div class="card-content">
-            <h2><span></span> Z-Table Critical Values</h2>
-            <p class="description">Critical values based on α = 0.05</p>
-            
-            <div class="critical-values">
-                <div class="critical-value-box">
-                    <label>Lower Critical Value</label>
-                    <p class="critical-number critical-negative">-1.960</p>
-                </div>
-                <div class="critical-value-box">
-                    <label>Upper Critical Value</label>
-                    <p class="critical-number critical-positive">1.960</p>
+                <!-- Right Column -->
+                <div class="grid">
+                    <!-- Critical Values Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">4. Z-Table Critical Values</div>
+                            <div class="card-description">Critical values based on α = <span id="alpha-display">0.05</span></div>
+                        </div>
+                        <div class="card-content">
+                            <div class="critical-values" id="critical-values-container">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decision Card -->
+                    <div class="card" id="decision-card" style="display:none;">
+                        <div class="card-header">
+                            <div class="card-title">5. Decision</div>
+                            <div class="card-description">Statistical conclusion based on your test</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="decision-alert">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graph Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">6. Graph of Normal Curve</div>
+                            <div class="card-description">Normal distribution showing acceptance and rejection regions</div>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="normal-curve"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="card graph-card">
-            <h2><span>5.</span> Graph of Normal Curve</h2>
-            <p class="description">Normal distribution showing acceptance and rejection regions</p>
-            <div class="graph-placeholder"></div>
+        <!-- Developers Page -->
+        <div id="developers-page" class="page">
+            <div class="page-header">
+                <h2>Developers</h2>
+                <p style="max-width:42rem;margin:0 auto;">A sophisticated statistical hypothesis testing application built with modern web technologies</p>
+            </div>
+
+            <div class="grid">
+                <!-- Project Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Project Overview</div>
+                        <div class="card-description">About this hypothesis testing tool</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom:1rem;color:#374151;">
+                            This application provides a comprehensive interface for performing statistical hypothesis testing using Z-tests. 
+                            It allows users to input hypotheses, select significance levels, compute test statistics, and visualize results 
+                            through interactive normal distribution curves.
+                        </p>
+                        <div style="color:#111827;margin-bottom:0.5rem;">Key Capabilities:</div>
+                        <ul style="list-style:disc;margin-left:2.5rem;color:#374151;line-height:1.75;">
+                            <li>Define null (H₀) and alternative (H₁) hypotheses</li>
+                            <li>Configure significance levels (α = 0.01, 0.05, 0.10)</li>
+                            <li>Support for two-tailed, left-tailed, and right-tailed tests</li>
+                            <li>Calculate critical Z-values from Z-tables</li>
+                            <li>Automatic decision making for hypothesis acceptance/rejection</li>
+                            <li>Real-time visualization of normal distribution with shaded regions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Technologies -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Technologies Used</div>
+                        <div class="card-description">Modern web development stack</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="badges-container">
+                            <span class="badge">HTML</span>
+                            <span class="badge">CSS</span>
+                            <span class="badge">JavaScript</span>
+                            <span class="badge">Statistical Computing</span>
+                            <span class="badge">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-sm-2">
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h3>Z-Test Hypothesis Testing</h3>
+                                    <p>Comprehensive statistical testing with null and alternative hypotheses</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h3>Interactive Calculations</h3>
+                                    <p>Real-time computation of Z-statistics and critical values</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h3>Visual Analysis</h3>
+                                    <p>Dynamic normal distribution curves with shaded regions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h3>Automated Decision</h3>
+                                    <p>Automatic hypothesis test conclusions based on statistical criteria</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Development Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Development Information</div>
+                        <div class="card-description">Built with modern best practices</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="dev-info-item">
+                            <svg fill="none" stroke="#2563eb" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                            <div>
+                                <div class="dev-info-title">Component-Based Architecture</div>
+                                <div class="dev-info-desc">Modular JavaScript functions for maintainability and reusability</div>
+                            </div>
+                        </div>
+
+                        <div class="dev-info-item">
+                            <svg fill="none" stroke="#7c3aed" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                            <div>
+                                <div class="dev-info-title">Canvas-Based Visualization</div>
+                                <div class="dev-info-desc">High-performance graphics using HTML5 Canvas API for smooth rendering</div>
+                            </div>
+                        </div>
+
+                        <div class="dev-info-item">
+                            <svg fill="none" stroke="#16a34a" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            <div>
+                                <div class="dev-info-title">Statistical Accuracy</div>
+                                <div class="dev-info-desc">Precise calculations based on standard Z-distribution tables</div>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div style="margin-bottom:0.75rem;color:#111827;font-weight:600;">Connect with the Development Team</div>
+                        <div class="social-links">
+                            <a href="https://github.com" target="_blank" class="social-link github">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                GitHub
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" class="social-link linkedin">
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                                LinkedIn
+                            </a>
+                            <a href="mailto:developers@example.com" class="social-link email">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Note -->
+                <div class="card gradient-card">
+                    <div class="card-content">
+                        <div style="text-align:center;">
+                            <div style="font-weight:600;margin-bottom:0.5rem;color:#111827;">Open Source & Educational</div>
+                            <div style="color:#6b7280;">
+                                This tool is designed for educational purposes to help students and researchers 
+                                understand hypothesis testing concepts through interactive visualization.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </section>
-</main>
-<script src="script.js"></script>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
